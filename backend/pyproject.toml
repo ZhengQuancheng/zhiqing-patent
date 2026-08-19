@@ -1,0 +1,41 @@
+[project]
+name = "patent-agent-backend"
+version = "1.0.0"
+description = "Agno + AG-UI patent drafting workspace"
+readme = "../README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "agno[agui,lancedb,openai,sqlite]==2.9.0",
+  "fastapi>=0.116.1",
+  "lancedb==0.26.0",
+  "openpyxl>=3.1.5",
+  "pillow>=11.3.0",
+  "pydantic-settings>=2.10.1",
+  "pypdf>=6.0.0",
+  "python-docx>=1.2.0",
+  "python-multipart>=0.0.20",
+  "python-pptx>=1.0.2",
+  "pyyaml>=6.0.2",
+  "uvicorn[standard]>=0.35.0",
+]
+
+[dependency-groups]
+dev = [
+  "httpx>=0.28.1",
+  "pytest>=8.4.1",
+  "pytest-asyncio>=1.1.0",
+  "ruff>=0.12.9",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+exclude = ["skills"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+testpaths = ["tests"]

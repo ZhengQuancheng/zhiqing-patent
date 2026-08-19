@@ -1,0 +1,16 @@
+backend/.env
+
+# Python virtual environments
+backend/.venv/
+
+# Python caches
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+data/
+frontend/node_modules/
+frontend/.next/
+frontend/.env.local
+npm-debug.log*
